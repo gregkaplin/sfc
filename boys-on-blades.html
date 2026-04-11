@@ -357,6 +357,43 @@
             flex-direction: column;
             gap: 10px;
         }
+
+        /* Collapsible steps toggle */
+        .reg-steps-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            background: rgba(255,255,255,.05);
+            border: 1px solid rgba(255,255,255,.1);
+            border-radius: 8px;
+            padding: 10px 14px;
+            color: rgba(255,255,255,.6);
+            font-family: var(--font);
+            font-size: .8rem;
+            font-weight: 600;
+            letter-spacing: .04em;
+            cursor: pointer;
+            transition: background .2s, color .2s;
+            margin-top: 8px;
+        }
+        .reg-steps-toggle:hover { background: rgba(255,255,255,.09); color: rgba(255,255,255,.85); }
+        .reg-steps-toggle svg {
+            transition: transform .25s var(--ease);
+            flex-shrink: 0;
+        }
+        .reg-steps-toggle.open svg { transform: rotate(180deg); }
+        .reg-steps-body {
+            overflow: hidden;
+            max-height: 0;
+            transition: max-height .35s var(--ease);
+        }
+        .reg-steps-body.open {
+            max-height: 600px;
+        }
+        .reg-steps-inner {
+            padding-top: 14px;
+        }
         .reg-continue-btn {
             display: flex;
             align-items: center;
@@ -822,25 +859,35 @@
     <div class="reg-modal-overlay" id="regModalOverlay" role="dialog" aria-modal="true" aria-labelledby="regModalTitle">
         <div class="reg-modal">
             <button class="reg-modal-close" id="closeRegModal" aria-label="Close">&times;</button>
-            <div class="reg-modal-badge">⛸ How to Register</div>
-            <h2 id="regModalTitle">Registration Steps</h2>
-            <p class="reg-modal-sub">Complete these 9 steps in Entryeeze to secure your spot.</p>
-            <ol class="reg-steps">
-                <li><span class="reg-step-num">1</span><span class="reg-step-text">Click on <strong>New Members</strong>, then <strong>Create a new family account</strong> for Snoqualmie Figure Skating Club and enter your skater's information.</span></li>
-                <li><span class="reg-step-num">2</span><span class="reg-step-text">You will receive an email from the club. <strong>Validate your new account</strong> by visiting the URL in that email.</span></li>
-                <li><span class="reg-step-num">3</span><span class="reg-step-text"><strong>Create a password</strong> for your account.</span></li>
-                <li><span class="reg-step-num">4</span><span class="reg-step-text">Click on <strong>Apply / Renew Membership</strong>.</span></li>
-                <li><span class="reg-step-num">5</span><span class="reg-step-text">Choose <strong>Guest of Snoqualmie FSC (Boys on Blades)</strong> and click <strong>Apply</strong>.</span></li>
-                <li><span class="reg-step-num">6</span><span class="reg-step-text">Follow all the steps to <strong>sign the forms</strong> required by USFS and our home rink.</span></li>
-                <li><span class="reg-step-num">7</span><span class="reg-step-text">Once all forms are signed, go to the <strong>shopping cart</strong> and complete checkout for Guest membership for <strong>$0</strong>.</span></li>
-                <li><span class="reg-step-num">8</span><span class="reg-step-text">Purchase the <strong>Boys on Blades seminar</strong> under the <strong>Merchandise</strong> menu.</span></li>
-            </ol>
+            <div class="reg-modal-badge">⛸ Snoqualmie FSC</div>
+            <h2 id="regModalTitle">Register for Boys on Blades</h2>
+            <p class="reg-modal-sub">Registration is open in Entryeeze. Click below to get started — it opens in a new tab.</p>
+
             <div class="reg-modal-footer">
                 <a href="https://comp.entryeeze.com/Membership/Welcome.aspx?cid=472" target="_blank" rel="noopener" class="reg-continue-btn">
-                    Continue to Registration
+                    Open Registration
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                 </a>
                 <button class="reg-cancel-btn" id="cancelRegModal">Cancel</button>
+            </div>
+
+            <button class="reg-steps-toggle" id="stepsToggle" aria-expanded="false" aria-controls="stepsBody">
+                <span>What happens inside Entryeeze? ▸ 8 steps</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="reg-steps-body" id="stepsBody">
+                <div class="reg-steps-inner">
+                    <ol class="reg-steps">
+                        <li><span class="reg-step-num">1</span><span class="reg-step-text">Click on <strong>New Members</strong>, then <strong>Create a new family account</strong> for Snoqualmie Figure Skating Club and enter your skater's information.</span></li>
+                        <li><span class="reg-step-num">2</span><span class="reg-step-text">You will receive an email from the club. <strong>Validate your new account</strong> by visiting the URL in that email.</span></li>
+                        <li><span class="reg-step-num">3</span><span class="reg-step-text"><strong>Create a password</strong> for your account.</span></li>
+                        <li><span class="reg-step-num">4</span><span class="reg-step-text">Click on <strong>Apply / Renew Membership</strong>.</span></li>
+                        <li><span class="reg-step-num">5</span><span class="reg-step-text">Choose <strong>Guest of Snoqualmie FSC (Boys on Blades)</strong> and click <strong>Apply</strong>.</span></li>
+                        <li><span class="reg-step-num">6</span><span class="reg-step-text">Follow all the steps to <strong>sign the forms</strong> required by USFS and our home rink.</span></li>
+                        <li><span class="reg-step-num">7</span><span class="reg-step-text">Once all forms are signed, go to the <strong>shopping cart</strong> and complete checkout for Guest membership for <strong>$0</strong>.</span></li>
+                        <li><span class="reg-step-num">8</span><span class="reg-step-text">Purchase the <strong>Boys on Blades seminar</strong> under the <strong>Merchandise</strong> menu.</span></li>
+                    </ol>
+                </div>
             </div>
         </div>
     </div>
@@ -1104,6 +1151,8 @@
         const openBtn     = document.getElementById('openRegModal');
         const closeBtn    = document.getElementById('closeRegModal');
         const cancelBtn   = document.getElementById('cancelRegModal');
+        const stepsToggle = document.getElementById('stepsToggle');
+        const stepsBody   = document.getElementById('stepsBody');
 
         function open()  { overlay.classList.add('open');    document.body.style.overflow = 'hidden'; }
         function close() { overlay.classList.remove('open'); document.body.style.overflow = ''; }
@@ -1113,6 +1162,12 @@
         cancelBtn.addEventListener('click', close);
         overlay.addEventListener('click', e => { if (e.target === overlay) close(); });
         document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+
+        stepsToggle.addEventListener('click', () => {
+            const isOpen = stepsBody.classList.toggle('open');
+            stepsToggle.classList.toggle('open', isOpen);
+            stepsToggle.setAttribute('aria-expanded', isOpen);
+        });
     })();
     </script>
 </body>
