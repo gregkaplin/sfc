@@ -25,7 +25,7 @@
             --off-white:   #f4f8fb;
             --text:        #2c3e50;
             --text-muted:  #6c757d;
-            --nav-h:       64px;
+            --nav-h:       0px;
             --thumb-w:     140px;
             --font:        'Montserrat', sans-serif;
             --font-display:'Playfair Display', serif;
@@ -45,17 +45,7 @@
         /* ===========================
            Top Navbar
         =========================== */
-        .navbar {
-            position: fixed;
-            top: 0; left: 0; right: 0;
-            height: var(--nav-h);
-            background: rgba(255,255,255,0.97);
-            backdrop-filter: blur(12px);
-            box-shadow: 0 2px 20px rgba(0,0,0,.12);
-            z-index: 900;
-            display: flex;
-            align-items: center;
-        }
+        .navbar { display: none; }
         .nav-inner {
             width: 100%; max-width: 1400px;
             margin: 0 auto;
@@ -194,13 +184,52 @@
             text-transform: uppercase;
         }
 
+        .hero-cta {
+            margin-top: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+        .register-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--accent);
+            color: #fff;
+            font-family: var(--font);
+            font-size: .95rem;
+            font-weight: 700;
+            letter-spacing: .04em;
+            text-transform: uppercase;
+            text-decoration: none;
+            padding: 14px 32px;
+            border-radius: 10px;
+            box-shadow: 0 4px 24px rgba(233,69,96,.45);
+            transition: background .2s var(--ease), transform .18s var(--ease), box-shadow .2s var(--ease);
+        }
+        .register-btn:hover {
+            background: #d13850;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 32px rgba(233,69,96,.55);
+            color: #fff;
+        }
+        .register-btn svg { flex-shrink: 0; }
+        .hero-cta-note {
+            font-size: .78rem;
+            color: rgba(255,255,255,.45);
+            letter-spacing: .04em;
+        }
+
         /* ===========================
            Layout Wrapper
         =========================== */
         .viewer-shell {
             display: flex;
             gap: 0;
-            min-height: calc(100vh - var(--nav-h));
+            height: calc(100vh - var(--nav-h));
+            overflow: hidden;
         }
 
         /* ===========================
@@ -218,6 +247,9 @@
             gap: 8px;
             scrollbar-width: thin;
             scrollbar-color: rgba(255,255,255,.2) transparent;
+            /* Must have a bounded height to scroll — inherited from viewer-shell */
+            align-self: stretch;
+            position: relative;
         }
         .sidebar::-webkit-scrollbar { width: 4px; }
         .sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,.2); border-radius: 2px; }
@@ -276,6 +308,7 @@
             align-items: center;
             padding: 32px 24px 40px;
             min-width: 0;
+            overflow-y: auto;
         }
 
         /* SVG Slide Container */
@@ -473,6 +506,9 @@
             .hero-stats { gap: 20px; }
             .hero-stat strong { font-size: 1.2rem; }
             .hero-stat span   { font-size: .65rem; }
+            .hero-cta { margin-top: 16px; gap: 10px; }
+            .register-btn { font-size: .82rem; padding: 11px 22px; }
+            .hero-cta-note { font-size: .7rem; }
 
             /* --- Slide: fill full viewport width, zero chrome --- */
             .viewer-shell { min-height: unset; }
@@ -578,10 +614,16 @@
         <h1>Boys on <em>Blades</em></h1>
         <p>A seminar designed exclusively for young male figure skaters — elite coaching, community, and on-ice excellence.</p>
         <div class="hero-stats">
-            <div class="hero-stat"><strong>17</strong><span>Slides</span></div>
             <div class="hero-stat"><strong>3</strong><span>Elite Coaches</span></div>
             <div class="hero-stat"><strong>3</strong><span>Training Groups</span></div>
             <div class="hero-stat"><strong>May 3</strong><span>Seminar Date</span></div>
+        </div>
+        <div class="hero-cta">
+            <a href="https://comp.entryeeze.com/Membership/Welcome.aspx?cid=472" target="_blank" rel="noopener" class="register-btn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></svg>
+                Register Now
+            </a>
+            <span class="hero-cta-note">Opens in Entryeeze · Seminar May 3, 2026</span>
         </div>
     </header>
 
@@ -752,10 +794,20 @@
                 t.classList.toggle('active', idx + 1 === current);
             });
 
-            // Scroll active thumb into view
+            // Scroll sidebar to keep active thumb centered.
+            // Use offsetTop (relative to sidebar via position:relative) so the
+            // calculation is independent of current scroll position or animation state.
             const activeThumb = sidebar.querySelector('.thumb-btn.active');
             if (activeThumb) {
-                activeThumb.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+                const target = activeThumb.offsetTop
+                             + activeThumb.offsetHeight / 2
+                             - sidebar.clientHeight / 2;
+                sidebar.scrollTo({ top: Math.max(0, target), behavior: 'smooth' });
+            }
+
+            // Blur focused element so browser doesn't scroll page to keep it in view
+            if (document.activeElement && document.activeElement !== document.body) {
+                document.activeElement.blur();
             }
 
             // Update URL hash without scroll
