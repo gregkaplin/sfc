@@ -3,7 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Boys on Blades Seminar Booklet – Snoqualmie Figure Skating Club">
+    <meta name="description" content="Boys on Blades Seminar Booklet – Snoqualmie Figure Skating Club. May 3, 2026. Register now.">
+    <!-- Open Graph / Social sharing -->
+    <meta property="og:type"        content="website">
+    <meta property="og:title"       content="Boys on Blades Seminar | Snoqualmie FSC">
+    <meta property="og:description" content="A seminar designed exclusively for young male figure skaters — elite coaching, community, and on-ice excellence. May 3, 2026.">
+    <meta property="og:url"         content="https://gregkaplin.github.io/sfc/boys-on-blades.html">
+    <meta name="twitter:card"       content="summary_large_image">
+    <meta name="twitter:title"      content="Boys on Blades Seminar | Snoqualmie FSC">
+    <meta name="twitter:description" content="A seminar for young male figure skaters — elite coaching, community, and on-ice excellence. May 3, 2026.">
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛸</text></svg>">
     <title>Boys on Blades Seminar | Snoqualmie FSC</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -101,6 +111,19 @@
         .nav-back:hover { background: var(--navy); color: var(--white); }
 
         /* ===========================
+           Hero entrance animation
+        =========================== */
+        @keyframes hero-fade-up {
+            from { opacity: 0; transform: translateY(18px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        .booklet-hero .badge    { animation: hero-fade-up .5s var(--ease) both; }
+        .booklet-hero h1        { animation: hero-fade-up .5s .1s var(--ease) both; }
+        .booklet-hero p         { animation: hero-fade-up .5s .18s var(--ease) both; }
+        .hero-stats             { animation: hero-fade-up .5s .26s var(--ease) both; }
+        .hero-cta               { animation: hero-fade-up .5s .34s var(--ease) both; }
+
+        /* ===========================
            Hero Banner
         =========================== */
         .booklet-hero {
@@ -164,11 +187,15 @@
         .hero-stats {
             display: flex;
             justify-content: center;
-            gap: 40px;
+            gap: 0;
             flex-wrap: wrap;
         }
         .hero-stat {
             text-align: center;
+            padding: 0 32px;
+        }
+        .hero-stat + .hero-stat {
+            border-left: 1px solid rgba(168,196,212,.2);
         }
         .hero-stat strong {
             display: block;
@@ -466,12 +493,24 @@
             overflow: hidden;
             position: relative;
         }
+        /* Slide image shimmer while loading */
         .slide-container img {
             width: 100%;
             aspect-ratio: 16/9;
             display: block;
             object-fit: contain;
             background: #fff;
+            transition: opacity .15s ease, transform .15s ease;
+        }
+        .slide-container img.loading {
+            background: linear-gradient(90deg,
+                #e8edf0 25%, #d0dce4 50%, #e8edf0 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.2s infinite;
+        }
+        @keyframes shimmer {
+            0%   { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
         }
 
         /* Page overlay (prev/next) */
@@ -588,6 +627,33 @@
 
 
         /* ===========================
+           Footer
+        =========================== */
+        .site-footer {
+            background: rgba(0,0,0,.3);
+            border-top: 1px solid rgba(255,255,255,.07);
+            padding: 18px 24px;
+            text-align: center;
+            font-size: .72rem;
+            color: rgba(255,255,255,.3);
+            letter-spacing: .04em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .site-footer a {
+            color: rgba(168,196,212,.5);
+            text-decoration: none;
+            transition: color .2s;
+        }
+        .site-footer a:hover { color: var(--ice-blue); }
+        .site-footer .footer-dot {
+            color: rgba(255,255,255,.15);
+        }
+
+        /* ===========================
            Fullscreen mode
         =========================== */
         .slide-container.fullscreen-mode {
@@ -629,7 +695,8 @@
             }
             .booklet-hero h1 { font-size: 1.6rem; margin-bottom: 6px; }
             .booklet-hero p  { display: none; }
-            .hero-stats { gap: 20px; }
+            .hero-stats { gap: 0; }
+            .hero-stat { padding: 0 18px; }
             .hero-stat strong { font-size: 1.2rem; }
             .hero-stat span   { font-size: .65rem; }
             .hero-cta { margin-top: 16px; gap: 10px; }
@@ -837,6 +904,17 @@
         </main>
     </div>
 
+    <!-- Footer -->
+    <footer class="site-footer">
+        <span>Snoqualmie Figure Skating Club</span>
+        <span class="footer-dot">·</span>
+        <span>Boys on Blades Seminar &nbsp;·&nbsp; May 3, 2026</span>
+        <span class="footer-dot">·</span>
+        <a href="mailto:sfcpres@snoqualmiefsc.com">Contact Us</a>
+        <span class="footer-dot">·</span>
+        <span>© 2026</span>
+    </footer>
+
     <script>
     (function () {
         const TOTAL = 17;
@@ -909,10 +987,12 @@
             // Update slide image with a smooth fade
             slideImg.style.opacity = '0';
             slideImg.style.transform = 'scale(.98)';
+            slideImg.classList.add('loading');
             setTimeout(() => {
                 slideImg.src = `assets/booklet/${current}.svg`;
                 slideImg.alt = `Boys on Blades – ${TITLES[current-1]}`;
                 slideImg.onload = () => {
+                    slideImg.classList.remove('loading');
                     slideImg.style.opacity = '1';
                     slideImg.style.transform = 'scale(1)';
                 };
