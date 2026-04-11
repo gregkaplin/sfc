@@ -314,6 +314,8 @@
             justify-content: center;
             opacity: 0;
             transition: opacity .2s var(--ease), background .2s var(--ease);
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
         }
         .slide-container:hover .slide-nav-btn { opacity: 1; }
         .slide-nav-btn:first-child { background: linear-gradient(to right, rgba(0,0,0,.18), transparent); }
@@ -461,11 +463,70 @@
             .nav-links { display: none; }
         }
         @media (max-width: 640px) {
+            /* --- Hero: collapse to a slim banner --- */
             .sidebar { display: none; }
-            .slide-area { padding: 16px 12px 28px; }
-            .booklet-hero { padding: 40px 16px 28px; }
-            .hero-stats { gap: 24px; }
-            .controls { justify-content: center; }
+            .booklet-hero {
+                padding: 20px 16px 16px;
+            }
+            .booklet-hero h1 { font-size: 1.6rem; margin-bottom: 6px; }
+            .booklet-hero p  { display: none; }
+            .hero-stats { gap: 20px; }
+            .hero-stat strong { font-size: 1.2rem; }
+            .hero-stat span   { font-size: .65rem; }
+
+            /* --- Slide: fill full viewport width, zero chrome --- */
+            .viewer-shell { min-height: unset; }
+            .slide-area {
+                padding: 0 0 80px; /* 80px bottom room for the floating bar */
+            }
+            .slide-container {
+                border-radius: 0;
+                box-shadow: 0 8px 32px rgba(0,0,0,.4);
+                width: 100vw;
+            }
+
+            /* --- Overlay arrows: always visible, large touch zones --- */
+            .slide-nav-btn {
+                width: 25vw;      /* half-screen-wide tap zone */
+                opacity: 1 !important;
+                min-height: 56px;
+            }
+            .slide-nav-btn svg {
+                width: 36px; height: 36px;
+                filter: drop-shadow(0 2px 4px rgba(0,0,0,.8));
+            }
+
+            /* --- Progress bar: full width, flush --- */
+            .progress-bar {
+                max-width: 100%;
+                border-radius: 0;
+                margin-top: 0;
+                height: 3px;
+            }
+
+            /* --- Floating bottom bar replaces desktop controls --- */
+            .controls {
+                position: fixed;
+                bottom: 0; left: 0; right: 0;
+                max-width: 100%;
+                margin: 0;
+                background: rgba(30,40,47,.95);
+                backdrop-filter: blur(10px);
+                border-top: 1px solid rgba(255,255,255,.1);
+                padding: 10px 16px;
+                z-index: 800;
+                flex-wrap: nowrap;
+                justify-content: space-between;
+            }
+            .ctrl-btn {
+                padding: 8px 16px;
+                font-size: .78rem;
+            }
+            .page-current { font-size: 1.1rem; }
+            .page-total   { font-size: .7rem; }
+
+            /* --- Hide desktop-only hints --- */
+            .kbd-hint { display: none; }
         }
     </style>
 </head>
